@@ -123,6 +123,73 @@ footer p{max-width:none}
 td.n.hot{color:var(--hot);font-weight:700}
 th.w{line-height:1.35}
 @media(max-width:640px){ .lede{font-size:16.5px} }
+/* --- Выпадающий список муниципалитетов: свой, не системный (системное меню
+   на macOS и колесо на телефоне выглядят чужими на этой странице). ---------- */
+.cmb{position:relative}
+.chkform>.cmb{flex:1 1 215px;min-width:215px;max-width:340px}
+.cmb input.cmb-in{width:100%;min-width:0;border:1px solid var(--line2);border-radius:8px;
+  padding:9px 38px 9px 12px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink);
+  text-overflow:ellipsis}
+.cmb input.cmb-in:focus{outline:2px solid var(--acc);outline-offset:1px}
+.cmb input.cmb-in::placeholder{color:var(--mut)}
+.cmb .cmb-tg{position:absolute;top:0;right:0;bottom:0;width:38px;padding:0;border:0;background:none;
+  color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:0 8px 8px 0}
+.cmb .cmb-tg svg{width:12px;height:12px;transition:transform .15s}
+.cmb.open .cmb-tg svg{transform:rotate(180deg)}
+.cmb-ls{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;margin:0;padding:4px;list-style:none;
+  background:var(--card);border:1px solid var(--line2);border-radius:8px;
+  box-shadow:0 14px 34px rgba(31,29,23,.16);max-height:300px;overflow-y:auto;overscroll-behavior:contain}
+.cmb.up .cmb-ls{top:auto;bottom:calc(100% + 4px)}
+.cmb-op{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 10px;
+  border-radius:6px;cursor:pointer;font-size:14.5px;line-height:1.35;color:var(--ink)}
+.cmb-op .sub{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.cmb-op[aria-selected="true"]{font-weight:600;color:var(--acc)}
+.cmb-op.on{background:var(--accSoft)}
+.cmb-none{padding:9px 10px;color:var(--mut);font-size:14px}
+.cmb.bad input.cmb-in{border-color:var(--hot)}
+/* --- Заявка на отчёт ---------------------------------------------------------- */
+.ped{margin-top:20px;max-width:760px}
+.ped-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:720px){.ped-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px 18px}
+  .ped-wide{grid-column:1/-1}}
+.ped-f label{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin:0 0 6px}
+.ped-f .opt{font-weight:400;color:var(--mut)}
+.ped-f input[type=text],.ped-f input[type=email]{width:100%;border:1px solid var(--line2);border-radius:8px;
+  padding:9px 12px;font:inherit;font-size:14.5px;background:var(--card);color:var(--ink)}
+.ped-f input::placeholder{color:var(--mut)}
+.ped-f input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.ped-f input[aria-invalid="true"]{border-color:var(--hot)}
+.ped p.ped-hint{font-size:12.5px;line-height:1.45;color:var(--mut);margin:6px 0 0;max-width:none}
+.ped p.ped-err{font-size:13px;line-height:1.4;color:var(--hot);margin:6px 0 0;font-weight:600}
+.ped-ok{display:flex;gap:10px;align-items:flex-start;margin:20px 0 0;font-size:14px;line-height:1.5;
+  color:var(--ink);cursor:pointer;max-width:70ch}
+.ped-ok input{appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin:1px 0 0;
+  border:1.5px solid var(--line2);border-radius:5px;background:var(--card) no-repeat center/12px 12px;cursor:pointer}
+.ped-ok input:checked{background-color:var(--acc);border-color:var(--acc);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.3 6.3 4.9 8.8 9.8 3.4' fill='none' stroke='%23fff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.ped-ok input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ped-ok input[aria-invalid="true"]{border-color:var(--hot)}
+.ped p.ped-legal{font-size:12.5px;line-height:1.55;color:var(--mut);margin:12px 0 0;max-width:78ch}
+.ped-ts{margin-top:14px}
+.ped-ts:empty{display:none}
+.ped-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+button.btn{border:0;cursor:pointer;font-family:inherit;line-height:1.4}
+button.btn:disabled{background:var(--line2);cursor:default}
+.btn:focus-visible{outline:2px solid var(--ink2);outline-offset:2px}
+.ped-msg{margin-top:16px;border-left:3px solid var(--hot);background:var(--hotSoft);border-radius:0 6px 6px 0;
+  padding:12px 16px;font-size:14.5px;max-width:70ch}
+.ped-msg p{margin:0 0 6px} .ped-msg p:last-child{margin:0}
+.ped-done{margin-top:20px;border-left:3px solid var(--acc);background:var(--accSoft);border-radius:0 6px 6px 0;
+  padding:16px 20px;max-width:70ch}
+.ped-done:focus{outline:none}
+.ped-done h3{margin:0 0 8px;font-size:17px}
+.ped-done p{font-size:14.5px;margin:0 0 10px}
+.ped-done .btn{margin:2px 0 8px}
+.ped-link{border:0;background:none;padding:0;color:var(--acc);font:inherit;font-size:14.5px;
+  text-decoration:underline;cursor:pointer}
+.ped-price{font-size:15px;font-weight:600;color:var(--ink)}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){ .cta{padding:20px 16px} .chkform>.cmb{max-width:none} }
 </style>
 </head>
 <body>
@@ -183,8 +250,58 @@ th.w{line-height:1.35}
 
 <div class="cta" id="informe">
 <h2>¿Necesitas saber qué pasa con una vivienda concreta?</h2>
-<p>Preparamos un informe por dirección: situación registral, municipio y su saturación, régimen transitorio aplicable, qué ocurre en caso de venta y el calendario de obligaciones del régimen transitorio, empezando por la comunicación previa (antes del 31 de diciembre de 2027).</p>
-<a class="btn" href="mailto:profilaborg@proton.me?subject=Informe%20cupo%20VV&body=Direcci%C3%B3n%20de%20la%20vivienda%3A%20">Pedir un informe</a>
+<p>Preparamos un informe por dirección: situación registral, municipio y su saturación, régimen transitorio aplicable, qué ocurre en caso de venta y el calendario de obligaciones del régimen transitorio, empezando por la comunicación previa (antes del 31 de diciembre de 2027). Lo recibes en PDF en tu correo.</p>
+<p class="ped-price" id="ped-price" hidden></p>
+<noscript><p><a class="btn" href="mailto:profilaborg@proton.me?subject=Informe%20cupo%20VV&body=Direcci%C3%B3n%20de%20la%20vivienda%3A%20">Pedir un informe por correo</a></p></noscript>
+<!-- Форма заявки (р.89, п.4 плана ProfiLab): уходит в кабинет ProfiLab через
+     profilab.org/api/cupo-report. Без JS скрыта — вместо неё письмо выше.
+     Блок данных карты ниже не трогает: его каждый день пишет задача снимков. -->
+<form class="ped" id="ped" novalidate hidden>
+  <div class="ped-grid">
+    <div class="ped-f">
+      <label for="pm" id="pm-l">Municipio</label>
+      <div id="pm-box"></div>
+      <p class="ped-err" id="pm-e" hidden></p>
+    </div>
+    <div class="ped-f">
+      <label for="pd">Dirección de la vivienda</label>
+      <input id="pd" name="direccion" type="text" maxlength="200" autocomplete="street-address" placeholder="Calle, número, portal, piso y puerta" aria-describedby="pd-h pd-e">
+      <p class="ped-hint" id="pd-h" hidden>Hemos copiado lo que buscaste en el comprobador. Añade el número, el piso y la puerta si faltan.</p>
+      <p class="ped-err" id="pd-e" hidden></p>
+    </div>
+    <div class="ped-f ped-wide">
+      <label for="pr">Referencia catastral o número de registro <span class="opt">(opcional)</span></label>
+      <input id="pr" name="referencia" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="p. ej. 9872023VH5797S0001WX" aria-describedby="pr-h">
+      <p class="ped-hint" id="pr-h">Si los tienes a mano: la referencia catastral (20 caracteres, figura en el recibo del IBI) o el número de inscripción en el registro turístico (p. ej. VV-38-4-0000685). Nos ayuda a identificar la vivienda sin dudas.</p>
+    </div>
+    <div class="ped-f">
+      <label for="pn">Nombre</label>
+      <input id="pn" name="nombre" type="text" maxlength="120" autocomplete="name" aria-describedby="pn-e">
+      <p class="ped-err" id="pn-e" hidden></p>
+    </div>
+    <div class="ped-f">
+      <label for="pe">Correo electrónico</label>
+      <input id="pe" name="email" type="email" maxlength="200" autocomplete="email" inputmode="email" spellcheck="false" aria-describedby="pe-h pe-e">
+      <p class="ped-hint" id="pe-h">Te enviaremos ahí el informe.</p>
+      <p class="ped-err" id="pe-e" hidden></p>
+    </div>
+  </div>
+  <div class="hp" aria-hidden="true"><label>No rellenar<input name="hp_check" type="text" tabindex="-1" autocomplete="off"></label></div>
+  <label class="ped-ok"><input type="checkbox" id="pc" name="consent" data-version="2026-11-28" aria-describedby="pc-e"><span>He leído la <a href="https://profilab.org/privacidad/" target="_blank" rel="noopener">política de privacidad</a> y acepto que se usen estos datos para preparar el informe, enviármelo y cobrarlo.</span></label>
+  <p class="ped-err" id="pc-e" hidden></p>
+  <p class="ped-legal"><b>Protección de datos.</b> Responsable: ProfiLab (profilab.org), que prepara los informes de esta página. Finalidad: preparar el informe, enviártelo y gestionar su pago; no te enviaremos publicidad. Legitimación: tu solicitud (art. 6.1.b RGPD). Destinatarios: no cedemos tus datos; los tratan por nuestra cuenta los proveedores de servidor, correo y verificación antirrobots (Netlify, Cloudflare, Brevo) y, si pagas, Stripe. Derechos: acceso, rectificación, supresión y los demás que reconoce el RGPD, escribiendo a profilaborg@proton.me. Información adicional: en la política de privacidad.</p>
+  <div class="ped-ts" id="ped-ts"></div>
+  <div class="ped-act">
+    <button type="submit" class="btn" id="ped-send">Solicitar el informe</button>
+  </div>
+  <div class="ped-msg" id="ped-msg" role="alert" hidden></div>
+</form>
+<div class="ped-done" id="ped-done" tabindex="-1" hidden>
+  <h3>Solicitud recibida</h3>
+  <p id="ped-num"></p>
+  <div id="ped-next"></div>
+  <p><button type="button" class="ped-link" id="ped-again">Pedir otro informe</button></p>
+</div>
 <p style="margin-top:12px;font-size:13.5px;color:var(--mut)">Un proyecto de <a href="https://hostbase.org">HostBase</a>, software canario para gestores de vivienda vacacional.</p>
 </div>
 
@@ -338,13 +455,6 @@ th.w{line-height:1.35}
       +'% frente al tope del '+o.umbral.toFixed(0)+'%, unas '+fmt(o.margen)+' licencias por debajo.';
   }
 
-  function mailto(extra){
-    var b='Municipio: '+(muni?muni.m:'')+'\nDirección: '+inp.value.trim()+'\n'+(extra||'')
-      +'\n(Enviado desde el comprobador de hostbase.org/cupo.html)';
-    return 'mailto:profilaborg@proton.me?subject='+encodeURIComponent('Informe cupo VV — '+(muni?muni.m:''))
-      +'&body='+encodeURIComponent(b);
-  }
-
   function run(){
     if(!muni) return;
     var q=inp.value.trim();
@@ -391,7 +501,10 @@ th.w{line-height:1.35}
       else
         out+='<div class="box"><p>'+estadoLinea(muni)+'</p></div>';
     }
-    out+='<p><a class="btn" href="'+mailto(hits.length?('Coincidencias encontradas: '+hits.length+' ('+hits[0][2]+')'):'Sin coincidencias en el comprobador.')+'">Pedir el informe de esta vivienda</a></p>';
+    // Кнопка ведёт к форме заявки ниже и переносит в неё муниципалитет и
+    // адрес (скрипт формы в конце страницы). Сработает и без него: якорь.
+    out+='<p><a class="btn" href="#informe" data-pedir="1" data-s="'+esc(muni.s)+'" data-q="'+esc(q)
+      +'" data-hits="'+hits.length+'" data-sig="'+(hits.length===1?esc(hits[0][2]):'')+'">Pedir el informe de esta vivienda</a></p>';
     res.innerHTML=out;
   }
 
@@ -451,6 +564,430 @@ th.w{line-height:1.35}
   document.getElementById('buscar').addEventListener('input',function(e){
     q=e.target.value.trim().toLowerCase(); paint();});
   paint();
+})();
+</script>
+<script>
+// --- Заявка на отчёт по адресу (р.89, п.4 плана ProfiLab) -----------------------
+// Заявка уходит в кабинет ProfiLab через profilab.org/api/cupo-report: CORS там
+// открыт только для https://hostbase.org. Через profilab.org, а не напрямую на
+// api.profilab.org: адреса Cloudflare испанские провайдеры блокируют во время
+// матчей, а Netlify — нет. Тело — text/plain: «простой» запрос без OPTIONS.
+// Отдельный скрипт, а не дописка в верхний: блок данных выше каждый день
+// переписывает задача снимков, а этот код живёт своей жизнью.
+(function(){
+  var API = 'https://profilab.org/api/cupo-report';
+  // Публичный ключ виджета Turnstile — тот же, что на profilab.org. Заработает,
+  // когда владелец добавит hostbase.org в домены виджета. До того виджет
+  // отвечает ошибкой, заявка уходит без жетона, а сервер его не требует, пока
+  // не включена CUPO_TURNSTILE (notes/cupo-report-form.md).
+  var TS_KEY = '0x4AAAAAAELLG5LlnRWKYwr4';
+  // Цена отчёта — решает владелец. Пока publish: false, цифры на странице нет.
+  // importe — евро (49 или 49.5), nota — пояснение к цене в скобках. Отчёт
+  // продаёт ProfiLab, у неё «IGIC Exenta» (гестор, 28.11.2026): IGIC не
+  // начисляется, поэтому не «IGIC incluido» и не «sin IGIC» (читается «плюс налог»).
+  var INFORME = { importe: 49, nota: 'precio final, no se añade IGIC', publish: true };
+  var MAIL = 'profilaborg@proton.me';
+
+  var dataEl = document.getElementById('cupo-data'), form = document.getElementById('ped');
+  if (!form) return;
+  var D = null;
+  try { D = JSON.parse(dataEl.textContent); } catch (e) {}
+  if (!D || !D.municipios || !D.municipios.length) {
+    // Без данных список муниципалитетов не собрать — хотя бы письмо, как раньше.
+    form.insertAdjacentHTML('beforebegin', '<p><a class="btn" href="mailto:'+MAIL
+      +'?subject=Informe%20cupo%20VV">Pedir un informe por correo</a></p>');
+    return;
+  }
+
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  function fold(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/\p{Mn}/gu, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function items(){
+    return D.municipios.map(function(o){ return { v: o.s, label: o.m, sub: o.isla, o: o }; })
+      .sort(function(a, b){ return a.label.localeCompare(b.label, 'es'); });
+  }
+
+  // --- Свой выпадающий список (шаблон APG «combobox с автодополнением») ----------
+  // Можно выбрать мышью, пальцем или с клавиатуры и можно печатать: «ado» —
+  // Adeje, «lanzarote» — муниципалитеты острова. Значение — только из списка.
+  function combo(cfg){
+    var id = cfg.id, all = cfg.items, sel = null, list = [], act = -1, open = false, inList = false;
+    var box = document.createElement('div'); box.className = 'cmb';
+    var inp = document.createElement('input');
+    inp.type = 'text'; inp.id = id; inp.className = 'cmb-in';
+    inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
+    inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', id + '-ls');
+    inp.setAttribute('autocomplete', 'off'); inp.spellcheck = false; inp.placeholder = cfg.placeholder;
+    if (cfg.labelledby) inp.setAttribute('aria-labelledby', cfg.labelledby);
+    else inp.setAttribute('aria-label', cfg.label);
+    if (cfg.describedby) inp.setAttribute('aria-describedby', cfg.describedby);
+    var tg = document.createElement('button');
+    tg.type = 'button'; tg.className = 'cmb-tg'; tg.tabIndex = -1;
+    tg.setAttribute('aria-label', 'Mostrar la lista de municipios');
+    tg.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.3 6 8.1l4-3.8" fill="none" '
+      + 'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var ul = document.createElement('ul');
+    ul.className = 'cmb-ls'; ul.id = id + '-ls'; ul.hidden = true;
+    ul.setAttribute('role', 'listbox'); ul.setAttribute('aria-label', 'Municipios');
+    box.appendChild(inp); box.appendChild(tg); box.appendChild(ul);
+    all.forEach(function(it){ it.k = fold(it.label); it.ks = fold(it.sub); });
+
+    function filter(q){
+      var f = fold(q);
+      if (!f) return all.slice();
+      var out = [];
+      all.forEach(function(it){
+        var s = it.k.indexOf(f) === 0 ? 0 : (' ' + it.k).indexOf(' ' + f) >= 0 ? 1
+          : it.k.indexOf(f) >= 0 ? 2 : it.ks.indexOf(f) === 0 ? 3 : -1;
+        if (s >= 0) out.push([s, it]);
+      });
+      out.sort(function(a, b){ return a[0] - b[0] || a[1].label.localeCompare(b[1].label, 'es'); });
+      return out.map(function(x){ return x[1]; });
+    }
+    function paint(){
+      if (!list.length) {
+        ul.innerHTML = '<li class="cmb-none" role="presentation">No hay ningún municipio con ese nombre.</li>';
+        inp.removeAttribute('aria-activedescendant');
+        return;
+      }
+      ul.innerHTML = list.map(function(it, i){
+        return '<li class="cmb-op' + (i === act ? ' on' : '') + '" role="option" id="' + id + '-o' + i
+          + '" data-i="' + i + '" aria-selected="' + (sel === it) + '"><span>' + esc(it.label) + '</span>'
+          + (it.sub ? '<span class="sub">' + esc(it.sub) + '</span>' : '') + '</li>';
+      }).join('');
+      if (act >= 0) inp.setAttribute('aria-activedescendant', id + '-o' + act);
+      else inp.removeAttribute('aria-activedescendant');
+    }
+    // Вверх или вниз — где больше места; на телефоне с клавиатурой место
+    // считаем по visualViewport, иначе список уходил бы под клавиатуру.
+    function place(){
+      if (!open) return;
+      box.classList.remove('up');
+      var r = inp.getBoundingClientRect();
+      var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      var below = vh - r.bottom - 12, above = r.top - 12;
+      var up = below < 220 && above > below;
+      if (up) box.classList.add('up');
+      ul.style.maxHeight = Math.max(150, Math.min(300, (up ? above : below) - 4)) + 'px';
+    }
+    function reveal(){
+      var li = document.getElementById(id + '-o' + act);
+      if (!li) return;
+      var t = li.offsetTop, b = t + li.offsetHeight;
+      if (t < ul.scrollTop) ul.scrollTop = t - 4;
+      else if (b > ul.scrollTop + ul.clientHeight) ul.scrollTop = b - ul.clientHeight + 4;
+    }
+    function show(q){
+      list = filter(q);
+      act = !list.length ? -1 : (fold(q) ? 0 : Math.max(0, list.indexOf(sel)));
+      paint();
+      ul.hidden = false; open = true; box.classList.add('open');
+      inp.setAttribute('aria-expanded', 'true');
+      place();
+      ul.scrollTop = 0; reveal();
+    }
+    function hide(){
+      ul.hidden = true; open = false; box.classList.remove('open', 'up');
+      inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant');
+    }
+    function move(d){
+      if (!list.length) return;
+      act = (act + d + list.length) % list.length;
+      paint(); reveal();
+    }
+    function choose(it, silent){
+      sel = it || null;
+      inp.value = sel ? sel.label : '';
+      hide();
+      if (sel) mark(false);
+      if (!silent && cfg.onChange) cfg.onChange(sel ? sel.v : '', sel);
+    }
+    // Ушли из поля: вписано ровно название — выбираем его, иначе возвращаем
+    // прежний выбор. Полузаписанное «Ade» значением не становится никогда.
+    function settle(){
+      var f = fold(inp.value);
+      if (!f) { if (sel) choose(null); return; }
+      if (sel && sel.k === f) { inp.value = sel.label; return; }
+      var ex = all.filter(function(it){ return it.k === f; });
+      if (ex.length === 1) choose(ex[0]); else inp.value = sel ? sel.label : '';
+    }
+    function mark(on){
+      box.classList.toggle('bad', !!on);
+      if (on) inp.setAttribute('aria-invalid', 'true'); else inp.removeAttribute('aria-invalid');
+    }
+    var fresh = function(){ return !sel || fold(inp.value) !== sel.k ? inp.value : ''; };
+
+    inp.addEventListener('input', function(){ show(inp.value); });
+    // Щелчок по уже выбранному — текст выделяется: начал печатать — заменил,
+    // а не дописал к «Adeje» хвост, с которым ничего не найдётся.
+    inp.addEventListener('click', function(){
+      if (sel && fold(inp.value) === sel.k) inp.select();
+      if (!open) show(fresh());
+    });
+    inp.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (!open) show(fresh()); else move(e.key === 'ArrowDown' ? 1 : -1);
+      } else if (e.key === 'Enter') {
+        if (open) { e.preventDefault(); if (act >= 0) choose(list[act]); }
+      } else if (e.key === 'Escape') {
+        if (open) { e.preventDefault(); hide(); inp.value = sel ? sel.label : ''; }
+      } else if (e.key === 'Tab') {
+        if (open && list.length === 1) choose(list[0]);
+      } else if (e.key === 'Home' || e.key === 'End') {
+        if (open && list.length && e.altKey) { e.preventDefault(); act = e.key === 'Home' ? 0 : list.length - 1; paint(); reveal(); }
+      }
+    });
+    // Палец, листающий список, не должен закрыть его через blur поля: пока
+    // указатель в списке, закрытие ждёт (браузер шлёт blur раньше щелчка).
+    ul.addEventListener('pointerdown', function(){ inList = true; });
+    document.addEventListener('pointerup', function(){ if (inList) setTimeout(function(){ inList = false; }, 350); });
+    document.addEventListener('pointercancel', function(){ if (inList) setTimeout(function(){ inList = false; }, 350); });
+    document.addEventListener('pointerdown', function(e){ if (open && !box.contains(e.target)) { hide(); settle(); } }, true);
+    inp.addEventListener('blur', function(){
+      setTimeout(function(){ if (open && !inList && document.activeElement !== inp) { hide(); settle(); }
+        else if (!open && document.activeElement !== inp) settle(); }, 0);
+    });
+    ul.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    ul.addEventListener('click', function(e){
+      var li = e.target.closest ? e.target.closest('[data-i]') : null;
+      if (li) choose(list[+li.getAttribute('data-i')]);
+    });
+    tg.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    tg.addEventListener('click', function(){ if (open) hide(); else { inp.focus(); show(''); } });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', place);
+    window.addEventListener('resize', place);
+
+    return {
+      el: box, input: inp, bad: mark,
+      get: function(){ return sel; },
+      set: function(v){ choose(all.filter(function(it){ return it.v === v; })[0], true); }
+    };
+  }
+
+  // Поиск по адресу выше — тот же список вместо системного <select>. Сам
+  // select остаётся источником значения: его слушает код поиска.
+  var cm = document.getElementById('cm');
+  if (cm) {
+    var ck = combo({ id: 'cm-c', items: items(), placeholder: 'Elige tu municipio…', label: 'Municipio',
+      onChange: function(v){ cm.value = v; cm.dispatchEvent(new Event('change')); } });
+    cm.parentNode.insertBefore(ck.el, cm);
+    cm.hidden = true; cm.tabIndex = -1; cm.setAttribute('aria-hidden', 'true');
+  }
+
+  // --- Форма ---------------------------------------------------------------------
+  var fm = combo({ id: 'pm', items: items(), placeholder: 'Elige o escribe tu municipio…',
+    labelledby: 'pm-l', describedby: 'pm-e', onChange: function(){ clearErr('pm'); hideMsg(); } });
+  document.getElementById('pm-box').appendChild(fm.el);
+  var $ = function(i){ return document.getElementById(i); };
+  var val = function(i){ return $(i).value.trim(); };
+  var send = $('ped-send'), msg = $('ped-msg'), done = $('ped-done');
+
+  if (INFORME.publish && INFORME.importe > 0) {
+    var eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR',
+      minimumFractionDigits: INFORME.importe % 1 ? 2 : 0 }).format(INFORME.importe);
+    $('ped-price').textContent = 'Precio del informe: ' + eur + (INFORME.nota ? ' (' + INFORME.nota + ')' : '') + '.';
+    $('ped-price').hidden = false;
+  }
+  form.hidden = false;
+
+  var EMAIL = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
+  var ERR = {
+    municipio: ['pm', 'Elige el municipio en la lista.'],
+    direccion: ['pd', 'Escribe la dirección de la vivienda.'],
+    nombre: ['pn', 'Escribe tu nombre.'],
+    email: ['pe', 'Revisa el correo: parece incompleto.'],
+    consent: ['pc', 'Para enviar la solicitud, marca la casilla.']
+  };
+  function setErr(key, text){
+    var id = ERR[key][0], p = $(id + '-e');
+    p.textContent = text || ERR[key][1]; p.hidden = false;
+    if (id === 'pm') fm.bad(true); else $(id).setAttribute('aria-invalid', 'true');
+  }
+  function clearErr(id){
+    var p = $(id + '-e');
+    if (p) { p.hidden = true; p.textContent = ''; }
+    if (id === 'pm') fm.bad(false); else $(id).removeAttribute('aria-invalid');
+  }
+  function focusField(key){
+    var id = ERR[key] ? ERR[key][0] : 'pm', f = id === 'pm' ? fm.input : $(id);
+    f.focus({ preventScroll: true });
+    (id === 'pc' ? f.parentNode : f).scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function showMsg(html, withMail){
+    msg.innerHTML = '<p>' + html + '</p>' + (withMail ? '<p>Si el problema sigue, escríbenos a <a href="mailto:'
+      + MAIL + '?subject=Informe%20cupo%20VV">' + MAIL + '</a> con la dirección de la vivienda.</p>' : '');
+    msg.hidden = false;
+    msg.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function hideMsg(){ msg.hidden = true; msg.innerHTML = ''; }
+  ['pd', 'pn', 'pe'].forEach(function(i){ $(i).addEventListener('input', function(){ clearErr(i); hideMsg(); }); });
+  $('pc').addEventListener('change', function(){ clearErr('pc'); hideMsg(); });
+
+  function check(){
+    var bad = [];
+    if (!fm.get()) bad.push(['municipio']);
+    if (val('pd').length < 3) bad.push(['direccion']);
+    if (val('pn').length < 2) bad.push(['nombre']);
+    var em = val('pe');
+    if (!EMAIL.test(em)) bad.push(['email', em ? '' : 'Escribe tu correo: ahí te enviaremos el informe.']);
+    if (!$('pc').checked) bad.push(['consent']);
+    return bad;
+  }
+
+  // --- Turnstile: грузится, только когда человек взялся за форму ----------------
+  // Остальным посетителям карты скрипт Cloudflare не нужен вовсе. Тема — светлая
+  // всегда: у страницы одна тема, а «auto» нарисовала бы тёмную плашку на
+  // светлой странице у тех, у кого тёмная тема в системе.
+  var ts = { state: '', token: '', id: null };
+  function tsLoad(){
+    if (!TS_KEY || ts.state) return;
+    ts.state = 'loading';
+    window.cupoTsReady = function(){
+      try {
+        ts.id = window.turnstile.render('#ped-ts', {
+          sitekey: TS_KEY, action: 'cupo-report', appearance: 'interaction-only', theme: 'light',
+          language: 'es', size: 'flexible', 'refresh-expired': 'auto',
+          callback: function(t){ ts.token = t; ts.state = 'ready'; },
+          'expired-callback': function(){ ts.token = ''; },
+          // Домен ещё не добавлен в виджет или Cloudflare недоступен: плашку
+          // ошибки не показываем, заявка уйдёт без жетона (решает сервер).
+          'error-callback': function(){ ts.state = 'failed'; ts.token = ''; $('ped-ts').hidden = true; return true; }
+        });
+      } catch (e) { ts.state = 'failed'; }
+    };
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=cupoTsReady';
+    s.async = true;
+    s.onerror = function(){ ts.state = 'failed'; };
+    document.head.appendChild(s);
+  }
+  function tsToken(ms){
+    return new Promise(function(res){
+      if (!TS_KEY) return res('');
+      tsLoad();
+      var t0 = Date.now();
+      (function poll(){
+        if (ts.token || ts.state === 'failed' || Date.now() - t0 > ms) return res(ts.token || '');
+        setTimeout(poll, 150);
+      })();
+    });
+  }
+  function tsReset(){
+    ts.token = '';
+    try { if (ts.id != null && window.turnstile) window.turnstile.reset(ts.id); } catch (e) {}
+  }
+  form.addEventListener('focusin', tsLoad);
+
+  function post(body){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, 20000);
+    return fetch(API, { method: 'POST', headers: { 'content-type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(body), credentials: 'omit', signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ return r.json().catch(function(){ return {}; })
+        .then(function(j){ return { status: r.status, ok: r.ok, data: j || {} }; }); })
+      .catch(function(){ return { status: 0, ok: false, data: {} }; })
+      .then(function(x){ clearTimeout(timer); return x; });
+  }
+
+  // Контекст из поиска по адресу: что человек искал и что нашлось. Уходит с
+  // заявкой, только если муниципалитет в форме тот же.
+  var ctx = null, busy = false;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (busy) return;
+    hideMsg();
+    ['pm', 'pd', 'pn', 'pe', 'pc'].forEach(clearErr);
+    var bad = check();
+    if (bad.length) {
+      bad.forEach(function(b){ setErr(b[0], b[1]); });
+      focusField(bad[0][0]);
+      return;
+    }
+    busy = true; send.disabled = true; send.textContent = 'Enviando…';
+    var m = fm.get().o, email = val('pe');
+    var body = {
+      municipio: m.s, municipioNombre: m.m, isla: m.isla, estado: m.estado,
+      direccion: val('pd'), referencia: val('pr'), nombre: val('pn'), email: email, consent: true,
+      company: form.elements.hp_check.value,
+      checker: ctx && ctx.s === m.s ? { q: ctx.q, hits: ctx.hits, sig: ctx.sig } : null,
+      lang: 'es', page: location.pathname
+    };
+    tsToken(8000).then(function(token){
+      body.turnstile = token;
+      return post(body);
+    }).then(function(r){
+      var d = r.data;
+      if (r.ok && d.ok) return finish(d, email);
+      if (r.status === 400 && d.error === 'validation' && d.fields && d.fields.length) {
+        d.fields.forEach(function(f){ if (ERR[f]) setErr(f); });
+        if (ERR[d.fields[0]]) focusField(d.fields[0]);
+        return;
+      }
+      if (r.status === 400 && d.error === 'captcha')
+        return showMsg('No hemos podido comprobar que la solicitud la envía una persona. Recarga la página e inténtalo de nuevo.', true);
+      if (r.status === 429)
+        return showMsg('Hemos recibido varias solicitudes desde tu conexión en poco tiempo. Espera una hora e inténtalo de nuevo o, si necesitas varios informes, escríbenos a <a href="mailto:'
+          + MAIL + '?subject=Informe%20cupo%20VV">' + MAIL + '</a>.');
+      if (r.status === 413) return showMsg('Algún campo es demasiado largo. Acórtalo e inténtalo de nuevo.');
+      // Статус 0 — ответа не прочитать: нет сети или сервер не ответил (ответ
+      // прокси при сбое приходит без CORS). Различить можно только по onLine.
+      if (r.status === 0 && navigator.onLine === false)
+        return showMsg('No hemos podido enviar la solicitud: parece que no hay conexión. Comprueba tu conexión a internet e inténtalo de nuevo.', true);
+      if (r.status === 0)
+        return showMsg('No hemos podido contactar con nuestro servidor. Inténtalo de nuevo dentro de unos minutos.', true);
+      showMsg('No hemos podido enviar la solicitud por un problema en nuestro servidor. Inténtalo de nuevo dentro de unos minutos.', true);
+    }).then(function(){
+      busy = false; send.disabled = false; send.textContent = 'Solicitar el informe';
+      tsReset();
+    });
+  });
+
+  function finish(d, email){
+    form.hidden = true;
+    $('ped-num').innerHTML = d.number
+      ? 'Número de solicitud: <b>' + esc(d.number) + '</b>. Guárdalo por si necesitas escribirnos.'
+      : 'Hemos recibido tu solicitud.';
+    var next = d.duplicate ? '<p>Esta solicitud ya nos había llegado: no hace falta enviarla otra vez.</p>' : '';
+    if (d.payUrl && /^https:\/\/[^\s"'<>]+$/.test(d.payUrl)) {
+      next += '<p>Ya puedes pagar el informe con tarjeta; el pago lo procesa Stripe.</p>'
+        + '<p><a class="btn" href="' + esc(d.payUrl) + '" target="_blank" rel="noopener">Pagar el informe</a></p>'
+        + '<p>Te enviaremos el informe en PDF a <b>' + esc(email) + '</b>.</p>';
+    } else {
+      next += '<p>Te escribiremos a <b>' + esc(email) + '</b> con el enlace de pago y te enviaremos el informe en PDF.</p>';
+    }
+    $('ped-next').innerHTML = next;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    done.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // Ещё один отчёт: имя, почта и галочка остаются — у агентства квартир много.
+  function again(){
+    done.hidden = true; form.hidden = false;
+    fm.set(null); $('pd').value = ''; $('pr').value = ''; $('pd-h').hidden = true;
+    ctx = null; hideMsg();
+  }
+  $('ped-again').addEventListener('click', function(){ again(); fm.input.focus(); });
+
+  // «Pedir el informe de esta vivienda» из поиска: муниципалитет и адрес — в форму.
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a[data-pedir]') : null;
+    if (!a) return;
+    e.preventDefault();
+    if (!done.hidden) again();
+    ctx = { s: a.getAttribute('data-s'), q: a.getAttribute('data-q') || '',
+      hits: parseInt(a.getAttribute('data-hits'), 10) || 0, sig: a.getAttribute('data-sig') || '' };
+    fm.set(ctx.s);
+    if (ctx.q) { $('pd').value = ctx.q; $('pd-h').hidden = false; }
+    clearErr('pm'); clearErr('pd'); hideMsg();
+    tsLoad();
+    $('informe').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var next = ['pn', 'pe'].map($).filter(function(x){ return !x.value.trim(); })[0] || $('pd');
+    setTimeout(function(){ next.focus({ preventScroll: true }); }, 500);
+  });
 })();
 </script>
 </body>
